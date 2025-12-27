@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank Online - Digital Banking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c2461, #1e3799, #4a69bd);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #0c2461, #1e3799);
+            color: white;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            margin-right: 15px;
+            color: #4a69bd;
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+        
+        .logo span {
+            color: #78e08f;
+        }
+        
+        .auth-info {
+            text-align: right;
+        }
+        
+        .auth-info p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        #logout-btn {
+            background-color: #e55039;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        #logout-btn:hover {
+            background-color: #eb2f06;
+        }
+        
+        .main-content {
+            display: flex;
+            min-height: 600px;
+        }
+        
+        .sidebar {
+            width: 300px;
+            background-color: #f8f9fa;
+            padding: 30px 20px;
+            border-right: 1px solid #e0e0e0;
+        }
+        
+        .nav-menu {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .nav-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .nav-item:hover {
+            background-color: #e9ecef;
+        }
+        
+        .nav-item.active {
+            background-color: #1e3799;
+            color: white;
+        }
+        
+        .nav-item i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .content-area {
+            flex: 1;
+            padding: 30px;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section-title {
+            color: #0c2461;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .account-balance {
+            background: linear-gradient(135deg, #1e3799, #4a69bd);
+            color: white;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .balance-amount {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .account-number {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: #4a69bd;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .action-btn i {
+            margin-right: 8px;
+        }
+        
+        .action-btn:hover {
+            background-color: #1e3799;
+            transform: translateY(-3px);
+        }
+        
+        .transfer-form {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #4a69bd;
+            outline: none;
+        }
+        
+        #transfer-btn {
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        #transfer-btn:hover {
+            background: linear-gradient(90deg, #219653, #27ae60);
+            transform: translateY(-3px);
+        }
+        
+        .transactions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .transactions-table th {
+            background-color: #0c2461;
+            color: white;
+            padding: 18px;
+            text-align: left;
+        }
+        
+        .transactions-table td {
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .transactions-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .transactions-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .transaction-type {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .credit {
+            background-color: #d5f4e6;
+            color: #27ae60;
+        }
+        
+        .debit {
+            background-color: #ffeaea;
+            color: #e74c3c;
+        }
+        
+        .login-container {
+            max-width: 500px;
+            width: 100%;
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            margin-top: 50px;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .login-header h2 {
+            color: #0c2461;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .security-notice {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            border-left: 4px solid #4a69bd;
+        }
+        
+        .security-notice h4 {
+            color: #0c2461;
+            margin-bottom: 10px;
+        }
+        
+        .currency-selector {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .currency-flag {
+            width: 30px;
+            height: 20px;
+            border-radius: 3px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            padding: 18px 25px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification.success {
+            background-color: #27ae60;
+        }
+        
+        .notification.error {
+            background-color: #e74c3c;
+        }
+        
+        footer {
+            margin-top: 30px;
+            color: white;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            padding: 20px;
+        }
+        
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .auth-info {
+                text-align: center;
+                margin-top: 20px;
+            }
+            
+            .transactions-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-container">
+        <div class="login-header">
+            <div class="logo">
+                <i class="fas fa-university"></i>
+                <h1>Vetri<span>Bank</span></h1>
+            </div>
+
+            <p>Secure Online Banking Login</p>
+        </div>
+        
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" id="login-btn" style="width: 100%; padding: 16px; background: linear-gradient(90deg, #0c2461, #1e3799); color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                    <i class="fas fa-lock"></i> &nbsp; Log In to Your Account
+                </button>
+            </div>
+            
+            <div class="security-notice">
+                <h4><i class="fas fa-shield-alt"></i> Security Notice</h4>
+                <p>This is a mock banking interface for demonstration purposes only. No real financial transactions are processed.</p>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Main Banking Interface (Initially Hidden) -->
+    <div id="banking-interface" class="container" style="display: none;">
+        <header>
+            <div class="logo">
+                <i class="fas fa-university"></i>
+                <h1>Vetri<span>Bank</span> Online</h1>
+            </div>
+            
+            <div class="auth-info">
+                <p>Welcome, <span id="user-display">Siva Kumar</span></p>
+                <p>Last login: <span id="last-login">Today, 09:42 AM</span></p>
+                <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="account-info card">
+                    <div class="card-title">Account Summary</div>
+                    <div class="balance-amount" id="current-balance">₹12,560.75</div>
+                    <div class="account-number">Account: •••• 4832</div>
+                    
+                    <div class="currency-selector">
+                        <img src="image/indian flag.jpeg" class="currency-flag" alt="IND">
+                        <select id="currency-select">
+                            <option value="IND">IND - Rupees</option>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="GBP">GBP - British Pound</option>
+                            <option value="JPY">JPY - Japanese Yen</option>
+                            <option value="CAD">CAD - Canadian Dollar</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </li>
+                    <li class="nav-item" data-section="transactions">
+                        <i class="fas fa-exchange-alt"></i> Transactions
+                    </li>
+                    <li class="nav-item" data-section="transfer">
+                        <i class="fas fa-paper-plane"></i> Transfer Funds
+                    </li>
+                    <li class="nav-item" data-section="accounts">
+                        <i class="fas fa-credit-card"></i> My Accounts
+                    </li>
+                    <li class="nav-item" data-section="settings">
+                        <i class="fas fa-cog"></i> Settings
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="content-area">
+                <!-- Dashboard Section -->
+                <div id="dashboard" class="section active">
+                    <h2 class="section-title">Dashboard</h2>
+                    
+                    <div class="dashboard-cards">
+                        <div class="card account-balance">
+                            <div class="card-header">
+                                <div class="card-title">Primary Checking</div>
+                                <i class="fas fa-wallet fa-2x"></i>
+                            </div>
+                            <div class="balance-amount" id="primary-balance">₹12,560.75</div>
+                            <div class="account-number">Account #: •••• 4832</div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Savings Account</div>
+                                <i class="fas fa-piggy-bank fa-2x" style="color: #4a69bd;"></i>
+                            </div>
+                            <div class="balance-amount" id="savings-balance">₹8,430.20</div>
+                            <div class="account-number">Account #: •••• 7195</div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="action-btn" id="quick-transfer-btn">
+                            <i class="fas fa-paper-plane"></i> Quick Transfer
+                        </button>
+                        <button class="action-btn" id="pay-bill-btn">
+                            <i class="fas fa-file-invoice-dollar"></i> Pay Bill
+                        </button>
+                        <button class="action-btn" id="deposit-check-btn">
+                            <i class="fas fa-money-check-alt"></i> Deposit Check
+                        </button>
+                    </div>
+                    
+                    <h3 class="section-title" style="margin-top: 40px;">Recent Transactions</h3>
+                    <div id="recent-transactions">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Transactions Section -->
+                <div id="transactions" class="section">
+                    <h2 class="section-title">Transaction History</h2>
+                    
+                    <div class="form-row" style="margin-bottom: 25px;">
+                        <div class="form-group">
+                            <label for="filter-type">Transaction Type</label>
+                            <select id="filter-type">
+                                <option value="all">All Transactions</option>
+                                <option value="debit">Debits</option>
+                                <option value="credit">Credits</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="filter-period">Time Period</label>
+                            <select id="filter-period">
+                                <option value="30">Last 30 Days</option>
+                                <option value="7">Last 7 Days</option>
+                                <option value="90">Last 90 Days</option>
+                                <option value="365">Last Year</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactions-body">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Transfer Funds Section -->
+                <div id="transfer" class="section">
+                    <h2 class="section-title">Transfer Funds</h2>
+                    
+                    <div class="transfer-form">
+                        <form id="transfer-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="from-account">From Account</label>
+                                    <select id="from-account">
+                                        <option value="checking">Primary Checking (•••• 4832)</option>
+                                        <option value="savings">Savings Account (•••• 7195)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="to-account">To Account</label>
+                                    <input type="text" id="to-account" placeholder="Enter account number or IBAN">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="recipient-name">Recipient Name</label>
+                                    <input type="text" id="recipient-name" placeholder="Enter recipient's full name">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="transfer-amount">Amount</label>
+                                    <input type="number" id="transfer-amount" placeholder="0.00" step="0.01" min="0.01">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transfer-description">Description (Optional)</label>
+                                <input type="text" id="transfer-description" placeholder="e.g., Rent payment, Gift to friend">
+                            </div>
+                            
+                            <button type="submit" id="transfer-btn">
+                                <i class="fas fa-paper-plane"></i> &nbsp; Transfer Now
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="security-notice">
+                        <h4><i class="fas fa-info-circle"></i> Transfer Information</h4>
+                        <p>Transfers are processed immediately. For security purposes, a confirmation may be required for large transfers. This is a mock interface - no actual money will be transferred.</p>
+                    </div>
+                </div>
+                
+                <!-- My Accounts Section -->
+                <div id="accounts" class="section">
+                    <h2 class="section-title">My Accounts</h2>
+                    
+                    <div class="dashboard-cards">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Checking Account</div>
+                                <i class="fas fa-wallet fa-2x" style="color: #0c2461;"></i>
+                            </div>
+                            <div class="balance-amount">₹12,560.75</div>
+                            <div class="account-number">Account #: •••• 4832</div>
+                            <p style="margin-top: 15px; color: #666;">Daily withdrawal limit: ₹2,500.00</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Savings Account</div>
+                                <i class="fas fa-piggy-bank fa-2x" style="color: #27ae60;"></i>
+                            </div>
+                            <div class="balance-amount">₹8,430.20</div>
+                            <div class="account-number">Account #: •••• 7195</div>
+                            <p style="margin-top: 15px; color: #666;">Interest rate: 1.2% APY</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="margin-top: 30px;">
+                        <div class="card-header">
+                            <div class="card-title">Credit Card</div>
+                            <i class="fas fa-credit-card fa-2x" style="color: #e74c3c;"></i>
+                        </div>
+                        <div class="balance-amount" style="color: #e74c3c;">-₹2,345.50</div>
+                        <div class="account-number">Card #: •••• 6291</div>
+                        <p style="margin-top: 15px; color: #666;">Credit limit: ₹10,000.00 | Due date: 15th of each month</p>
+                    </div>
+                </div>
+                
+                <!-- Settings Section -->
+                <div id="settings" class="section">
+                    <h2 class="section-title">Account Settings</h2>
+                    
+                    <div class="card">
+                        <h3 style="margin-bottom: 20px; color: #0c2461;">Personal Information</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" value="John Doe" disabled>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" value="john.doe@example.com" disabled>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" value="+1 (555) 123-4567" disabled>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Account Opened</label>
+                                <input type="text" value="March 15, 2018" disabled>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="security-notice" style="margin-top: 30px;">
+                        <h4><i class="fas fa-shield-alt"></i> Security Settings</h4>
+                        <p>For security reasons, sensitive account settings can only be changed by visiting a branch or contacting customer support at 1-800-123-4567.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification Element -->
+    <div id="notification" class="notification"></div>
+    
+    <footer>
+        <p>SecureBank Online Mock Interface &copy; 2023 | This is a demonstration only. No real financial transactions are processed.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;"><i class="fas fa-lock"></i> Your security is our priority. This is a frontend-only simulation.</p>
+    </footer>
+
+    <script>
+        // Banking Application State
+        const bankApp = {
+            currentUser: null,
+            isLoggedIn: false,
+            accounts: {
+                checking: 12560.75,
+                savings: 8430.20,
+                credit: -2345.50
+            },
+            selectedINRCurrency: 'INR',
+            exchangeRates: {
+                USD: 1.0,
+                EUR: 0.92,
+                GBP: 0.79,
+                JPY: 144.50,
+                CAD: 1.35
+            },
+            transactions: [
+                { id: 1, date: '2023-10-15', description: 'Grocery Store', type: 'debit', amount: 85.30, balance: 12560.75 },
+                { id: 2, date: '2023-10-14', description: 'Salary Deposit', type: 'credit', amount: 3200.00, balance: 12646.05 },
+                { id: 3, date: '2023-10-12', description: 'Online Shopping', type: 'debit', amount: 129.99, balance: 9446.05 },
+                { id: 4, date: '2023-10-10', description: 'ATM Withdrawal', type: 'debit', amount: 200.00, balance: 9576.04 },
+                { id: 5, date: '2023-10-08', description: 'Utility Bill Payment', type: 'debit', amount: 187.50, balance: 9776.04 },
+                { id: 6, date: '2023-10-05', description: 'Interest Earned', type: 'credit', amount: 24.18, balance: 9963.54 },
+                { id: 7, date: '2023-10-01', description: 'Rent Payment', type: 'debit', amount: 1200.00, balance: 9939.36 },
+                { id: 8, date: '2023-09-28', description: 'Restaurant', type: 'debit', amount: 68.45, balance: 11139.36 },
+                { id: 9, date: '2023-09-25', description: 'Freelance Payment', type: 'credit', amount: 850.00, balance: 11207.81 },
+                { id: 10, date: '2023-09-20', description: 'Gas Station', type: 'debit', amount: 45.60, balance: 10357.81 }
+            ],
+            users: {
+                'demo': { password: 'demo123', name: 'John Doe' },
+                'Narethiran': { password: 'pass123', name: 'Jane Smith' },
+                'test': { password: 'test123', name: 'Test User' }
+            }
+        };
+
+        // DOM Elements
+        const loginScreen = document.getElementById('login-screen');
+        const bankingInterface = document.getElementById('banking-interface');
+        const loginForm = document.getElementById('login-form');
+        const logoutBtn = document.getElementById('logout-btn');
+        const userDisplay = document.getElementById('user-display');
+        const currentBalance = document.getElementById('current-balance');
+        const primaryBalance = document.getElementById('primary-balance');
+        const savingsBalance = document.getElementById('savings-balance');
+        const currencySelect = document.getElementById('currency-select');
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.section');
+        const transferForm = document.getElementById('transfer-form');
+        const transactionsBody = document.getElementById('transactions-body');
+        const recentTransactions = document.getElementById('recent-transactions');
+        const filterType = document.getElementById('filter-type');
+        const filterPeriod = document.getElementById('filter-period');
+        const notification = document.getElementById('notification');
+        const quickTransferBtn = document.getElementById('quick-transfer-btn');
+
+        // Currency formatting function
+        function formatINRCurrency(amount, currency = bankApp.selectedCurrency) {
+            const convertedAmount = amount * bankApp.exchangeRates[currency];
+            
+            const formatter = new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: INR,
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+            
+            return formatter.format(convertedAmount);
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-IN', options);
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+
+        // Update all balance displays
+        function updateBalances() {
+            currentBalance.textContent = formatINRCurrency(bankApp.accounts.checking);
+            primaryBalance.textContent = formatINRCurrency(bankApp.accounts.checking);
+            savingsBalance.textContent = formatINRCurrency(bankApp.accounts.savings);
+        }
+
+        // Render transactions table
+        function renderTransactions(filter = 'all', period = 30) {
+            transactionsBody.innerHTML = '';
+            
+            const now = new Date();
+            const periodDate = new Date();
+            periodDate.setDate(periodDate.getDate() - period);
+            
+            const filteredTransactions = bankApp.transactions.filter(transaction => {
+                // Filter by type
+                if (filter !== 'all' && transaction.type !== filter) return false;
+                
+                // Filter by date period
+                const transactionDate = new Date(transaction.date);
+                return transactionDate >= periodDate;
+            });
+            
+            // Sort by date (newest first)
+            filteredTransactions.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            if (filteredTransactions.length === 0) {
+                transactionsBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px;">
+                            No transactions found for the selected criteria.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            filteredTransactions.forEach(transaction => {
+                const row = document.createElement('tr');
+                
+                const amountClass = transaction.type === 'credit' ? 'credit' : 'debit';
+                const amountSign = transaction.type === 'credit' ? '+' : '-';
+                
+                row.innerHTML = `
+                    <td>${formatDate(transaction.date)}</td>
+                    <td>${transaction.description}</td>
+                    <td><span class="transaction-type ${amountClass}"${transaction.type.toUpperCase()}</span></td>
+                    <td style="font-weight: 600; color: ${transaction.type === 'credit' ? '#27ae60' : '#e74c3c'}">
+                        ${amountSign}${formatINRCurrency(Math.abs(transaction.amount))}
+                    </td>
+                    <td>${formatINRCurrency(transaction.balance)}</td>
+                `;
+                
+                transactionsBody.appendChild(row);
+            });
+        }
+
+        // Render recent transactions (for dashboard)
+        function renderRecentTransactions() {
+            recentTransactions.innerHTML = '';
+            
+            // Get 5 most recent transactions
+            const recent = [...bankApp.transactions]
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .slice(0, 5);
+            
+            if (recent.length === 0) {
+                recentTransactions.innerHTML = '<p>No recent transactions.</p>';
+                return;
+            }
+            
+            const table = document.createElement('table');
+            table.className = 'transactions-table';
+            table.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${recent.map(transaction => {
+                        const amountSign = transaction.type === 'credit' ? '+' : '-';
+                        const amountColor = transaction.type === 'credit' ? '#27ae60' : '#e74c3c';
+                        
+                        return `
+                            <tr>
+                                <td>${formatDate(transaction.date)}</td>
+                                <td>${transaction.description}</td>
+                                <td style="font-weight: 600; color: ${amountColor}">
+                                    ${amountSign}${formatCurrency(Math.abs(transaction.amount))}
+                                </td>
+                            </tr>
+                        `;
+                    }).join('')}
+                </tbody>
+            `;
+            
+            recentTransactions.appendChild(table);
+        }
+
+        // Handle login
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (bankApp.users[username] && bankApp.users[username].password === password) {
+                // Successful login
+                bankApp.currentUser = bankApp.users[username];
+                bankApp.isLoggedIn = true;
+                
+                // Update UI
+                userDisplay.textContent = bankApp.currentUser.name;
+                document.getElementById('last-login').textContent = new Date().toLocaleString('en-IN', {
+                    weekday: 'long',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                // Switch to banking interface
+                loginScreen.style.display = 'none';
+                bankingInterface.style.display = 'block';
+                
+                // Update balances and transactions
+                updateBalances();
+                renderTransactions();
+                renderRecentTransactions();
+                
+                showNotification('Login successful! Welcome to SecureBank Online.', 'success');
+            } else {
+                showNotification('Invalid username or password. Try: demo/demo123', 'error');
+            }
+        });
+
+        // Handle logout
+        logoutBtn.addEventListener('click', function() {
+            bankApp.isLoggedIn = false;
+            bankApp.currentUser = null;
+            
+            // Clear form
+            loginForm.reset();
+            
+            // Switch to login screen
+            bankingInterface.style.display = 'none';
+            loginScreen.style.display = 'block';
+            
+            showNotification('You have been logged out successfully.', 'success');
+        });
+
+        // Handle navigation
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const sectionId = this.getAttribute('data-section');
+                
+                // Update active nav item
+                navItems.forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding section
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === sectionId) {
+                        section.classList.add('active');
+                    }
+                });
+                
+                // If transactions section is selected, refresh the table
+                if (sectionId === 'transactions') {
+                    renderTransactions(filterType.value, parseInt(filterPeriod.value));
+                }
+            });
+        });
+
+        // Handle currency change
+        currencySelect.addEventListener('change', function() {
+            bankApp.selectedCurrency = this.value;
+            updateBalances();
+            renderTransactions(filterType.value, parseInt(filterPeriod.value));
+            renderRecentTransactions();
+            showNotification(`Currency changed to ₹{this.options[this.selectedIndex].text}`, 'success');
+        });
+
+        // Handle transfer form submission
+        transferForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fromAccount = document.getElementById('from-account').value;
+            const toAccount = document.getElementById('to-account').value;
+            const recipientName = document.getElementById('recipient-name').value;
+            const amount = parseFloat(document.getElementById('transfer-amount').value);
+            const description = document.getElementById('transfer-description').value || 'Transfer';
+            
+            // Validation
+            if (!toAccount || !recipientName || !amount || amount <= 0) {
+                showNotification('Please fill all required fields with valid values.', 'error');
+                return;
+            }
+            
+            if (amount > bankApp.accounts[fromAccount]) {
+                showNotification('Insufficient funds for this transfer.', 'error');
+                return;
+            }
+            
+            // Process transfer
+            bankApp.accounts[fromAccount] -= amount;
+            
+            // Add transaction record
+            const newTransaction = {
+                id: bankApp.transactions.length + 1,
+                date: new Date().toISOString().split('T')[0],
+                description: `Transfer to ${recipientName}: ${description}`,
+                type: 'debit',
+                amount: amount,
+                balance: bankApp.accounts[fromAccount]
+            };
+            
+            bankApp.transactions.unshift(newTransaction);
+            
+            // Update UI
+            updateBalances();
+            renderRecentTransactions();
+            
+            // Reset form
+            transferForm.reset();
+            
+            // Show success message
+            showNotification(`Successfully transferred ${formatCurrency(amount)} to ${recipientName}`, 'success');
+            
+            // If on transactions page, refresh
+            if (document.getElementById('transactions').classList.contains('active')) {
+                renderTransactions(filterType.value, parseInt(filterPeriod.value));
+            }
+        });
+
+        // Handle transaction filters
+        filterType.addEventListener('change', function() {
+            renderTransactions(this.value, parseInt(filterPeriod.value));
+        });
+        
+        filterPeriod.addEventListener('change', function() {
+            renderTransactions(filterType.value, parseInt(this.value));
+        });
+
+        // Quick transfer button
+        quickTransferBtn.addEventListener('click', function() {
+            // Switch to transfer section
+            navItems.forEach(nav => nav.classList.remove('active'));
+            document.querySelector('[data-section="transfer"]').classList.add('active');
+            
+            sections.forEach(section => {
+                section.classList.remove('active');
+                if (section.id === 'transfer') {
+                    section.classList.add('active');
+                }
+            });
+            
+            // Pre-fill some values for demo
+            document.getElementById('to-account').value = '•••• 8921';
+            document.getElementById('recipient-name').value = 'Sarah Johnson';
+            document.getElementById('transfer-amount').value = '150';
+            document.getElementById('transfer-description').value = 'Dinner payment';
+            
+            showNotification('Quick transfer form pre-filled. Adjust as needed.', 'success');
+        });
+
+        // Other quick action buttons
+        document.getElementById('pay-bill-btn').addEventListener('click', function() {
+            showNotification('Bill pay feature would open a payment form in a real application.', 'success');
+        });
+        
+        document.getElementById('deposit-check-btn').addEventListener('click', function() {
+            showNotification('Check deposit feature would open a camera interface in a real application.', 'success');
+        });
+
+        // Initialize the application
+        function initApp() {
+            // Set default currency
+            currencySelect.value = bankApp.selectedCurrency;
+            
+            // Format last login time
+            document.getElementById('last-login').textContent = new Date().toLocaleString('en-US', {
+                weekday: 'long',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            // Pre-fill login for demo purposes
+            document.getElementById('username').value = 'demo';
+            document.getElementById('password').value = 'demo123';
+            
+            // Display demo notification
+            setTimeout(() => {
+                showNotification('Demo Credentials: username: demo, password: demo123', 'success');
+            }, 1000);
+        }
+
+        // Initialize when page loads
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
